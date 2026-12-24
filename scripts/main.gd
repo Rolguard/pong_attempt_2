@@ -4,6 +4,9 @@ extends Node
 @onready var ball: CharacterBody2D = $Ball
 @onready var ball_start_marker: Marker2D = $BallStartPosition
 @onready var score: Score = %Score
+@onready var score_sound: AudioStreamPlayer2D = $ScoreSound
+@onready var ball_respawn_sound: AudioStreamPlayer2D = $BallRespawnSound
+
 
 # The main world/level manager scene node should be responsible in my opinion for
 # updating the score when the ball has passed the boundary.
@@ -13,6 +16,8 @@ func _ready() -> void:
 	ball.position = ball_start_marker.position
 
 func respawn_ball(position: Vector2) -> void:
+	ball_respawn_sound.play()
+	
 	var ball_instance: Ball = ball_scene.instantiate()
 	ball_instance.global_position = position
 	add_child(ball_instance)
@@ -22,7 +27,7 @@ func respawn_ball(position: Vector2) -> void:
 	
 	
 	var fade_in_tween: Tween = create_tween()
-	var fade_in_duration: float = 1.0
+	var fade_in_duration: float = 2.0
 	fade_in_tween.tween_property(ball_instance, "modulate:a", 1, fade_in_duration)
 	
 	# Set velocity to 0 until the fade in tween animation completes, so the player can see the ball 
@@ -39,9 +44,10 @@ func _on_ball_respawn_timer_timeout() -> void:
 
 func _on_player_1_score_area_body_exited(body: Node2D) -> void:
 	if body is Ball:
+		score_sound.play()
 		score.increment_player_1_score()
-
 
 func _on_player_2_score_area_body_exited(body: Node2D) -> void:
 	if body is Ball:
+		score_sound.play()
 		score.increment_player_2_score()

@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Ball
 
 @onready var ball_respawn_timer: Timer = $"../BallRespawnTimer"
+@onready var collision_sound: AudioStreamPlayer2D = $CollisionSound
 @export var speed: int = 100
 @export var bounce_speed_multiplier: float = 1.1
 @export var maximum_magnitude: float = 180
@@ -50,11 +51,11 @@ func _physics_process(delta: float) -> void:
 	# https://forum.godotengine.org/t/should-i-multiply-every-physics-calculation-by-delta-to-make-them-frame-rate-independent-is-it-even-necessary/105746
 	
 	#velocity = direction * SPEED
-	var collision = move_and_collide(velocity * delta)
+	var collision: KinematicCollision2D  = move_and_collide(velocity * delta)
 	if collision:
 		print("The ball has collided with ", collision.get_collider().name)
 		print("Velocity before collision: {velocity}".format({"velocity": velocity}))
-		
+		collision_sound.play()
 		
 		# We check the dot product of the normal vector for the collision (the direction vector the collision surface is facing)
 		# The dot product of two vectors is a math operation that takes two vectors,
@@ -138,7 +139,6 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	# I want to wait a small delay, so the player can register that the ball went past their boundary, before the ball would be half way across
 	# passing not fully and the score would update
 	
-	# TODO: Could put sound effect of player scoring around here
 	await get_tree().create_timer(0.4).timeout
 	queue_free()
 	print("Ball has been queued freed")

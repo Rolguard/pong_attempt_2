@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://drsn7dkqbjc3t"]
+
+[ext_resource type="Texture2D" uid="uid://crn2h3tbc5m8b" path="res://assets/button_icons.png" id="1_7awm8"]
+[ext_resource type="Script" uid="uid://dwgbw1xa5suwy" path="res://scripts/action_buttons.gd" id="1_thimk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvkq8"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m14g"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7awm8"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lp8f"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thimk"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e03uc"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8ful"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpejx"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtq2t"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84voe"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j667"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02xsq"]
+atlas = ExtResource("1_7awm8")
+region = Rect2(96, 32, 32, 32)
+
+[node name="ActionButtons" type="HBoxContainer" unique_id=1433707472]
+custom_minimum_size = Vector2(76, 13)
+offset_right = 152.0
+offset_bottom = 32.0
+theme_override_constants/separation = 8
+script = ExtResource("1_thimk")
+
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=709938485]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_lvkq8")
+texture_pressed = SubResource("AtlasTexture_8m14g")
+texture_hover = SubResource("AtlasTexture_7awm8")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="RestartButton" type="TextureButton" parent="." unique_id=467103028]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_7lp8f")
+texture_pressed = SubResource("AtlasTexture_thimk")
+texture_hover = SubResource("AtlasTexture_e03uc")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="TwoPlayerButton" type="TextureButton" parent="." unique_id=638608376]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_e8ful")
+texture_pressed = SubResource("AtlasTexture_jpejx")
+texture_hover = SubResource("AtlasTexture_mtq2t")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="AIButton" type="TextureButton" parent="." unique_id=1369647588]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_84voe")
+texture_pressed = SubResource("AtlasTexture_6j667")
+texture_hover = SubResource("AtlasTexture_02xsq")
+ignore_texture_size = true
+stretch_mode = 4
+
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="TwoPlayerButton" to="." method="_on_two_player_button_pressed"]
+[connection signal="pressed" from="AIButton" to="." method="_on_ai_button_pressed"]

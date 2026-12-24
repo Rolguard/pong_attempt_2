@@ -7,6 +7,11 @@ class_name Score
 # is my guess.
 # Source: https://www.reddit.com/r/godot/comments/18090ec/player_area2d_only_rarely_detects_collision_with/
 
+# We also turned fit content: on and autowrap mode off to prevent bug where once a player reached
+# 2 digits (10), the text content wouldn't fit properly and it would show a grey box instead of - player_2_score
+# I believe this happened because after hitting 2 digits, it expanded beyond the length of the RichTextLabel node,
+# we don't care about autowrapping for score, so fit content and no autowrapping are the correct configurations.
+
 var player_1_score: int = 0
 var player_2_score: int = 0
 
@@ -21,8 +26,9 @@ var text_effect_2: String = "pulse"
 # The animation doesn't reset well, the wave should reset back to neutral rather than jump back to the default state
 # Apparently the solution is either a tween or a custom rich text effect, but I don't want to mess to long with those, focus on other features
 
-func reset_to_default_text(player_1_score: int, player_2_score: int) -> void:
-	text = "{player_1_score} - {player_2_score}".format({"player_1_score": player_1_score, "player_2_score": player_2_score})
+
+func reset_to_default_text(p1_score: int, p2_score: int) -> void:
+	text = "{p1} - {p2}".format({"p1": p1_score, "p2": p2_score})
 
 func increment_player_1_score() -> void:
 	player_1_score += 1

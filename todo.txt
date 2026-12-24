@@ -1,14 +1,35 @@
 # TODO: Todo List of features
 
-# Do these first, priority:
-# - A pong sound on hit + sound effect + particle effect when it passes the other player's side.
-# Maybe background ambient music?
+
+# Bugs to be fixed:
+# - The music doesn't loop after it finishes playing one BG music track.
 
 # Backlog:
 # - The ball should accelerate a bit if the user holds the direction key the ball is already travelling,
 # 	currently does nothing if the user 'pushes' the ball (we probably add a flat velocity on the collision bounce with the player paddle)
-# Settings cog wheel which opens a UI to edit settings
+# - # Potentially experiment with adding a different sound effect on hitting the paddle, but to be honest probably out of scope for now.
+
+
+### TODO: Created action buttons UI now they need to do something:
+	
+# I added atlas texture so I can just use sprite sheet instead of a bunch of image files for all the icons	
+	
+# - Settings cog wheel: Opens UI for options e.g. changing music and sound effect volume via slider
+
+# - Restart: Restart the score of the game and the player 1 and player 2 position. The ball should also disappear, then reappear with existing logic
+
+# - 2 player mode: Restart game + Pause game + Shows text box description with slightly transparent background of instructions for 2 player mode 
+	e.g. WASD for player 1 movement and arrow keys for player 2 movement + goal of the game, first player to reach 12.
+	Player can either click continue button or out of the text box to clear the notice.
+	
+# - AI mode (default): Restart game + Pause game + shows text box description with slightly transparent background of instructions for AI mode
+	e.g. goal of the game + player 1 movement instructions (arrow keys?). Player can either click continue button or out of the text box to clear the notice.
+
+
 # Buttons to mute/unmute music/sound effects OR slider for music / sound effects (SFX)
+# Button to reset game back to 0 - 0
+
+# Detect victory condition on scoring 12 points
 
 # One player AI mode, option to switch between 1 player (1 vs AI) and 2 player (1 v 1)
 

@@ -2,9 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://coxfx4hj8hwyb" path="res://assets/ball.png" id="1_g4rlu"]
 [ext_resource type="Script" uid="uid://ch84hwc8b6dy6" path="res://scripts/ball.gd" id="1_nxfqf"]
+[ext_resource type="AudioStream" uid="uid://ilk5qfeef4gf" path="res://sounds/jump_1.wav" id="3_f7cbr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ksrcp"]
 radius = 4.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ya4ey"]
+random_pitch = 1.0999973
+streams_count = 1
+stream_0/stream = ExtResource("3_f7cbr")
 
 [node name="Ball" type="CharacterBody2D" unique_id=1301584273]
 collision_layer = 2
@@ -21,5 +27,9 @@ shape = SubResource("CircleShape2D_ksrcp")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1881301895]
 rect = Rect2(-4, -4, 8, 8)
+
+[node name="CollisionSound" type="AudioStreamPlayer2D" parent="." unique_id=733940922]
+stream = SubResource("AudioStreamRandomizer_ya4ey")
+bus = &"SFX"
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
