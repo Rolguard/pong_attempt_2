@@ -32,10 +32,16 @@ texture = ExtResource("1_se0gr")
 position = Vector2(48, 80)
 controls = ExtResource("3_l3ius")
 
+[node name="Paddle1StartPosition" type="Marker2D" parent="." unique_id=622176773]
+position = Vector2(48, 80)
+
 [node name="Paddle2" parent="." unique_id=1361937759 instance=ExtResource("2_35ouh")]
 position = Vector2(266, 80)
 rotation = 3.14159
 controls = ExtResource("4_x0r15")
+
+[node name="Paddle2StartPosition" type="Marker2D" parent="." unique_id=1800119966]
+position = Vector2(266, 80)
 
 [node name="Ball" parent="." unique_id=149561589 instance=ExtResource("3_aw56a")]
 position = Vector2(160, 90)
@@ -100,3 +106,7 @@ layout_mode = 2
 [connection signal="body_exited" from="Player1ScoreArea" to="." method="_on_player_1_score_area_body_exited"]
 [connection signal="body_entered" from="Player2ScoreArea" to="." method="_on_player_1_score_area_2_body_entered"]
 [connection signal="body_exited" from="Player2ScoreArea" to="." method="_on_player_2_score_area_body_exited"]
+[connection signal="ai_button_pressed" from="VBoxContainer/ActionButtons" to="." method="_on_action_buttons_ai_button_pressed"]
+[connection signal="restart_button_pressed" from="VBoxContainer/ActionButtons" to="." method="_on_action_buttons_restart_button_pressed"]
+[connection signal="settings_button_pressed" from="VBoxContainer/ActionButtons" to="." method="_on_action_buttons_settings_button_pressed"]
+[connection signal="two_player_button_pressed" from="VBoxContainer/ActionButtons" to="." method="_on_action_buttons_two_player_button_pressed"]

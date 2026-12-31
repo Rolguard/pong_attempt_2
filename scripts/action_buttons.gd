@@ -1,27 +1,37 @@
 extends HBoxContainer
+class_name ActionButtons
 
+@onready var paddle_1: Paddle = $"../../Paddle1"
+@onready var paddle_2: Paddle = $"../../Paddle2"
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var paddle_1_start_position: Marker2D = $"../../Paddle1StartPosition"
+@onready var paddle_2_start_position: Marker2D = $"../../Paddle2StartPosition"
 
+@onready var ball: Ball = $"../../Ball"
+@onready var ball_respawn_timer: Timer = $"../../BallRespawnTimer"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@onready var score: Score = %Score
 
-# TODO: Add button functionality
+@onready var main: Node = $"../.."
+
+@export var button_cooldown: float = 5.0
+
+signal settings_button_pressed
+signal restart_button_pressed
+signal two_player_button_pressed
+signal ai_button_pressed
+
 func _on_settings_button_pressed() -> void:
-	pass # Replace with function body.
+	settings_button_pressed.emit()
 
 
 func _on_restart_button_pressed() -> void:
-	pass # Replace with function body.
+	restart_button_pressed.emit()
 
 
 func _on_two_player_button_pressed() -> void:
-	pass # Replace with function body.
+	two_player_button_pressed.emit()
 
 
 func _on_ai_button_pressed() -> void:
-	pass # Replace with function body.
+	ai_button_pressed.emit()

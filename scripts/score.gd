@@ -27,8 +27,13 @@ var text_effect_2: String = "pulse"
 # Apparently the solution is either a tween or a custom rich text effect, but I don't want to mess to long with those, focus on other features
 
 
-func reset_to_default_text(p1_score: int, p2_score: int) -> void:
+func reset_to_default_text(p1_score: int = 0, p2_score: int = 0) -> void:
 	text = "{p1} - {p2}".format({"p1": p1_score, "p2": p2_score})
+
+func reset_score() -> void:
+	player_1_score = 0
+	player_2_score = 0
+	reset_to_default_text()
 
 func increment_player_1_score() -> void:
 	player_1_score += 1
